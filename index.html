@@ -13,12 +13,15 @@
     <script src="script.js" defer></script>
   </head>
   <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header" id="home">
+    <header class="site-header" id="site-header">
       <a class="wordmark" href="#home" aria-label="Way of Furqan home">
         <span class="logo-frame logo-frame-header" aria-hidden="true">
-          <img class="logo-image" src="assets/logo.jpeg" alt="" />
+          <img class="logo-image js-logo-img" src="assets/logo.jpeg" alt="" />
         </span>
         <span>WAY OF <strong>FURQAN</strong></span>
       </a>
@@ -43,12 +46,9 @@
     </header>
 
     <main id="main">
-      <section class="hero page-width" aria-labelledby="hero-title">
-        <div class="hero-copy">
+      <section class="hero page-width" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy" id="hero-copy">
           <p class="hero-badge"><span aria-hidden="true">&#10022;</span> The Premier Quran Learning Experience</p>
-          <span class="logo-frame logo-frame-hero" aria-hidden="true">
-            <img class="logo-image" src="assets/logo.jpeg" alt="" />
-          </span>
           <h1 id="hero-title">Way of<br /><em>Furqan</em></h1>
           <p class="hero-intro">
             A guided path to spiritual elevation and Quranic knowledge, from first recitation
@@ -58,28 +58,74 @@
             <button class="button button-dark subscribe-button" type="button" data-open-subscribe>
               Subscribe Now <span aria-hidden="true">&#8599;</span>
             </button>
+            <a class="button button-ghost" href="#courses">
+              Explore paths <span aria-hidden="true">&#8595;</span>
+            </a>
           </div>
+          <p class="hero-arabic" lang="ar" dir="rtl">طريق الفرقان — علمٌ ونور</p>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <span class="flow-line flow-line-one"></span>
-          <span class="flow-line flow-line-two"></span>
-          <span class="flow-line flow-line-three"></span>
-          <span class="flow-light"></span>
+        <div class="hero-visual" id="hero-visual">
+          <div
+            class="logo-stage"
+            id="logo-stage"
+            role="img"
+            aria-label="Interactive 3D Way of Furqan calligraphy emblem"
+          >
+            <div class="stage-aura" aria-hidden="true"></div>
+            <div class="stage-shadow" aria-hidden="true"></div>
+
+            <div class="logo-rig" id="logo-rig" aria-hidden="true">
+              <div class="orbital-ring ring-outer"></div>
+              <div class="orbital-ring ring-tilt-a"></div>
+              <div class="orbital-ring ring-tilt-b"></div>
+              <div class="orbital-ring ring-equator">
+                <i class="orbit-node orbit-node-1"></i>
+                <i class="orbit-node orbit-node-2"></i>
+              </div>
+
+              <div class="medallion-disc">
+                <div class="medallion-rim"></div>
+                <div class="medallion-glass">
+                  <span class="medallion-sheen" id="medallion-sheen"></span>
+                </div>
+              </div>
+
+              <div class="logo-extrude" id="logo-extrude">
+                <img class="logo-fallback-img" src="assets/logo.jpeg" alt="" />
+              </div>
+
+              <div class="stage-sparkles">
+                <span class="sparkle s1"></span>
+                <span class="sparkle s2"></span>
+                <span class="sparkle s3"></span>
+                <span class="sparkle s4"></span>
+                <span class="sparkle s5"></span>
+                <span class="sparkle s6"></span>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption" aria-hidden="true">
+            <span class="caption-dot"></span> Interactive 3D &middot; Move or drag to orbit
+          </p>
         </div>
       </section>
 
       <section class="learning-strip" aria-label="Learning pathways">
         <div class="learning-strip-inner page-width">
           <p>Learn with intention</p>
-          <span>Thartheel</span>
-          <span>Tajweed</span>
-          <span>Hifz</span>
+          <div class="strip-items">
+            <span><b lang="ar" dir="rtl">ترتيل</b> Thartheel</span>
+            <i aria-hidden="true">&#10022;</i>
+            <span><b lang="ar" dir="rtl">تجويد</b> Tajweed</span>
+            <i aria-hidden="true">&#10022;</i>
+            <span><b lang="ar" dir="rtl">حفظ</b> Hifz</span>
+          </div>
         </div>
       </section>
 
       <section class="section page-width courses-section" id="courses" aria-labelledby="courses-title">
-        <div class="section-heading">
+        <div class="section-heading reveal" data-reveal="up">
           <div>
             <p class="eyebrow">A clear place to begin</p>
             <h2 id="courses-title">Learning that grows<br /><em>with you.</em></h2>
@@ -90,32 +136,67 @@
           </p>
         </div>
 
-        <div class="course-list">
-          <article class="course-item">
-            <span class="course-number">01</span>
-            <div><h3>Thartheel</h3><p>Build fluency, one letter and verse at a time.</p></div>
-            <span class="course-arrow" aria-hidden="true">&#8599;</span>
+        <div class="course-grid">
+          <article class="course-card tilt-card spotlight-card reveal" data-reveal="tilt" style="--reveal-delay: 0ms">
+            <div class="course-card-top">
+              <span class="course-number">01</span>
+              <span class="course-arabic" lang="ar" dir="rtl">ترتيل</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Thartheel</h3>
+              <p>Build fluency, one letter and verse at a time, with calm, measured recitation.</p>
+            </div>
+            <div class="course-card-foot">
+              <span class="course-pill">Foundation</span>
+              <span class="course-dot" aria-hidden="true"></span>
+            </div>
           </article>
-          <article class="course-item">
-            <span class="course-number">02</span>
-            <div><h3>Tajweed</h3><p>Learn the principles of beautiful, careful recitation.</p></div>
-            <span class="course-arrow" aria-hidden="true">&#8599;</span>
+
+          <article class="course-card tilt-card spotlight-card reveal" data-reveal="tilt" style="--reveal-delay: 110ms">
+            <div class="course-card-top">
+              <span class="course-number">02</span>
+              <span class="course-arabic" lang="ar" dir="rtl">تجويد</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Tajweed</h3>
+              <p>Learn the principles of beautiful, careful recitation rooted in precision.</p>
+            </div>
+            <div class="course-card-foot">
+              <span class="course-pill">Articulation</span>
+              <span class="course-dot" aria-hidden="true"></span>
+            </div>
           </article>
-          <article class="course-item">
-            <span class="course-number">03</span>
-            <div><h3>Hifz</h3><p>Approach memorisation with revision and consistency.</p></div>
-            <span class="course-arrow" aria-hidden="true">&#8599;</span>
+
+          <article class="course-card tilt-card spotlight-card reveal" data-reveal="tilt" style="--reveal-delay: 220ms">
+            <div class="course-card-top">
+              <span class="course-number">03</span>
+              <span class="course-arabic" lang="ar" dir="rtl">حفظ</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Hifz</h3>
+              <p>Approach memorisation with thoughtful revision, steady pace, and consistency.</p>
+            </div>
+            <div class="course-card-foot">
+              <span class="course-pill">Memorisation</span>
+              <span class="course-dot" aria-hidden="true"></span>
+            </div>
           </article>
         </div>
       </section>
 
       <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="about-geometry" aria-hidden="true"></div>
         <div class="about-inner page-width">
-          <div class="about-mark" aria-hidden="true">
-            <span>الفرقان</span>
-            <i></i>
+          <div class="about-mark-wrap reveal" data-reveal="scale">
+            <div class="about-mark" id="about-mark" aria-hidden="true">
+              <div class="about-ring about-ring-1"><i></i></div>
+              <div class="about-ring about-ring-2"><i></i></div>
+              <div class="about-ring about-ring-3"></div>
+              <span class="about-seal-text">الفرقان</span>
+            </div>
           </div>
-          <div class="about-copy">
+
+          <div class="about-copy reveal" data-reveal="up" style="--reveal-delay: 100ms">
             <p class="eyebrow">Our intention</p>
             <h2 id="about-title">Knowledge is a journey,<br />not a race.</h2>
             <p>
@@ -125,12 +206,15 @@
             </p>
             <p class="arabic-support" lang="ar" dir="rtl">اقْرَأْ وَارْتَقِ</p>
           </div>
-          <p class="about-aside">With care<br />and purpose<span>.</span></p>
+
+          <p class="about-aside reveal" data-reveal="up" style="--reveal-delay: 180ms">
+            With care<br />and purpose<span>.</span>
+          </p>
         </div>
       </section>
 
       <section class="section page-width subscribe-section" id="portals" aria-labelledby="subscribe-title">
-        <div class="section-heading portal-heading">
+        <div class="section-heading portal-heading reveal" data-reveal="up">
           <div>
             <p class="eyebrow">A place for your next step</p>
             <h2 id="subscribe-title">Continue your<br /><em>journey.</em></h2>
@@ -139,10 +223,25 @@
             Subscription options are not available yet. No payments are processed in this preview.
           </p>
         </div>
-        <div class="subscribe-action">
-          <button class="button button-dark subscribe-button" type="button" data-open-subscribe>
-            Subscribe Now
-          </button>
+
+        <div class="subscribe-showcase tilt-card spotlight-card reveal" data-reveal="tilt">
+          <div class="showcase-glow" aria-hidden="true"></div>
+          <div class="showcase-copy">
+            <span class="preview-pill">Preview Plan</span>
+            <h3>Monthly Learning Membership</h3>
+            <p>One considered plan designed for steady, year-round study with dedicated guidance.</p>
+            <ul class="showcase-list">
+              <li>Interactive Quran lessons</li>
+              <li>1-on-1 dedicated mentorship</li>
+              <li>Comprehensive tracking</li>
+            </ul>
+          </div>
+          <div class="showcase-action">
+            <p class="showcase-price"><span>&#8377;</span>499 <small>/ Month</small></p>
+            <button class="button button-dark subscribe-button" type="button" data-open-subscribe>
+              Subscribe Now <span aria-hidden="true">&#8599;</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -153,7 +252,7 @@
           <h2 id="dialog-title">A monthly learning plan</h2>
           <p class="dialog-intro">One considered plan for a year-round connection with Quran learning.</p>
           <div class="plan-grid">
-            <article class="plan-card plan-card-featured">
+            <article class="plan-card plan-card-featured tilt-card spotlight-card">
               <span class="best-value">Most Popular</span>
               <p class="plan-cadence">MONTHLY MEMBERSHIP</p>
               <h3>Monthly Plan</h3>
@@ -163,7 +262,6 @@
                 <li>Interactive Quran lessons</li>
                 <li>1-on-1 dedicated mentorship</li>
                 <li>Comprehensive tracking</li>
-                <li>Cancel anytime</li>
               </ul>
               <button class="plan-select" type="button" data-plan-choice="Monthly Plan">Subscribe Now</button>
             </article>
@@ -174,11 +272,11 @@
 
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="contact-inner page-width">
-          <div>
+          <div class="reveal" data-reveal="up">
             <p class="eyebrow">Stay connected</p>
             <h2 id="contact-title">A good question<br /><em>is a beginning.</em></h2>
           </div>
-          <div class="contact-copy">
+          <div class="contact-copy reveal" data-reveal="up" style="--reveal-delay: 120ms">
             <p>We are preparing the next steps for Way of Furqan. Contact details will be shared here when they are ready.</p>
             <span class="contact-note">No messages or personal information are collected on this preview.</span>
           </div>
@@ -190,7 +288,7 @@
       <div class="footer-inner page-width">
         <a class="wordmark footer-wordmark" href="#home">
           <span class="logo-frame logo-frame-footer" aria-hidden="true">
-            <img class="logo-image" src="assets/logo.jpeg" alt="" />
+            <img class="logo-image js-logo-img" src="assets/logo.jpeg" alt="" />
           </span>
           <span>WAY OF <strong>FURQAN</strong></span>
         </a>
