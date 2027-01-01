@@ -3,51 +3,279 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111111" />
-    <title>Mentors | Way of Furqan</title>
+    <meta name="theme-color" content="#050507" />
+    <title>Mentors Portal | Way of Furqan</title>
     <link rel="stylesheet" href="../../shared/app.css" />
+    <script type="module" src="mentors.js"></script>
   </head>
   <body>
-    <header class="app-header">
-      <a class="brand" href="./" aria-label="Way of Furqan Mentors home">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span class="brand-name">WAY OF <strong>FURQAN</strong></span>
-        <span class="brand-arabic" lang="ar" dir="rtl">طريق الفرقان</span>
-      </a>
-      <span class="app-label">MENTOR WORKSPACE</span>
-    </header>
+    <div class="portal-shell">
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
 
-    <main class="app-main">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">Teach with knowledge and care</p>
-        <h1 id="page-title">A thoughtful space<br /><em>for mentors.</em></h1>
-        <p class="intro-copy">A dedicated workspace for teaching, supporting learners, and keeping class plans organised.</p>
-      </section>
+      <aside class="portal-sidebar" aria-label="Mentor portal navigation">
+        <div class="sidebar-brand">
+          <span class="logo-frame" aria-hidden="true">
+            <img class="logo-img js-portal-logo" src="../../assets/logo.jpeg" alt="" />
+          </span>
+          <div class="brand-text">
+            <strong>WAY OF FURQAN</strong>
+            <span class="brand-role">Mentor Portal</span>
+          </div>
+        </div>
 
-      <aside class="preview-notice" aria-label="Preview status">
-        <span class="notice-dot" aria-hidden="true"></span>
-        <p><strong>Frontend preview only.</strong> There is no sign-in, student data, scheduling, or teaching session connected.</p>
+        <nav class="sidebar-nav">
+          <button class="nav-item is-active" type="button" data-nav="overview" data-title="Overview" aria-current="page">
+            <span class="nav-item-label"><span class="nav-icon" aria-hidden="true">&#9673;</span> Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="students" data-title="My Students">
+            <span class="nav-item-label"><span class="nav-icon" aria-hidden="true">&#9635;</span> My Students</span>
+            <span class="nav-badge" id="mentor-student-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="progress" data-title="Progress Tracker">
+            <span class="nav-item-label"><span class="nav-icon" aria-hidden="true">&#10003;</span> Progress Tracker</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="schedule" data-title="Class Schedule">
+            <span class="nav-item-label"><span class="nav-icon" aria-hidden="true">&#9719;</span> Class Schedule</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="profile" data-title="Mentor Profile">
+            <span class="nav-item-label"><span class="nav-icon" aria-hidden="true">&#9786;</span> Mentor Profile</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="sidebar-link" type="button" id="mentor-reset-btn">&#8635; Reset demo data</button>
+          <a class="sidebar-link" href="../../">&#8592; Back to landing page</a>
+        </div>
       </aside>
 
-      <section class="workspace" aria-labelledby="workspace-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Mentor workspace</p>
-            <h2 id="workspace-title">Teaching tools</h2>
+      <div class="portal-main-col">
+        <header class="portal-topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+            <h1 class="topbar-title" id="topbar-title">Overview</h1>
           </div>
-          <p class="section-note">These areas are planned; no learner records or mentor accounts are included.</p>
-        </div>
+          <div class="topbar-right">
+            <span class="demo-pill">Demo Preview</span>
+          </div>
+        </header>
 
-        <div class="feature-grid">
-          <article class="feature-card"><span class="feature-index">01</span><span class="feature-status">PLANNED</span><h3>Student management</h3><p>View assigned learners only after server-enforced access is implemented.</p></article>
-          <article class="feature-card"><span class="feature-index">02</span><span class="feature-status">PLANNED</span><h3>Class schedule</h3><p>Organise class times after a secure scheduling service is connected.</p></article>
-          <article class="feature-card"><span class="feature-index">03</span><span class="feature-status">PLANNED</span><h3>Teaching sessions</h3><p>Session tools will be added later; video calling is not available here.</p></article>
-          <article class="feature-card"><span class="feature-index">04</span><span class="feature-status">PLANNED</span><h3>Progress tracking</h3><p>Record learning progress only when the protected backend is ready.</p></article>
-          <article class="feature-card"><span class="feature-index">05</span><span class="feature-status">PLANNED</span><h3>Mentor profile</h3><p>Manage professional details after secure mentor accounts are introduced.</p></article>
-        </div>
-      </section>
-    </main>
+        <main class="portal-content">
+          <div class="preview-banner">
+            <span class="preview-dot" aria-hidden="true"></span>
+            <p><strong>Frontend preview only.</strong> No live learner records, accounts, or video calling are connected. Changes save locally in your browser.</p>
+          </div>
 
-    <footer class="app-footer"><span>WAY OF FURQAN</span><span>Access rules must be enforced by the future backend.</span></footer>
+          <!-- VIEW: Overview -->
+          <section class="view-panel" data-view="overview">
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">Teach with knowledge and care</p>
+                <h2 id="mentor-greeting">Assalamu Alaikum, Ustadh Bilal</h2>
+                <p class="subtitle">Review your upcoming classes, check assigned learners, and update lesson milestones.</p>
+              </div>
+              <button class="btn btn-primary" type="button" data-open-modal="modal-mentor-session">+ Schedule Class</button>
+            </div>
+
+            <div class="kpi-grid" id="mentor-kpi-grid"></div>
+
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h3>Upcoming Classes</h3>
+                    <p class="panel-sub">Your next scheduled sessions</p>
+                  </div>
+                  <button class="btn btn-sm" type="button" data-jump="schedule">Full schedule</button>
+                </div>
+                <div class="stack-list" id="mentor-upcoming-list"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h3>Learner Progress Snapshot</h3>
+                    <p class="panel-sub">Overall milestone completion</p>
+                  </div>
+                  <button class="btn btn-sm" type="button" data-jump="progress">Log progress</button>
+                </div>
+                <div id="mentor-progress-bars"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW: My Students -->
+          <section class="view-panel" data-view="students" hidden>
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">Learner roster</p>
+                <h2>My Students</h2>
+                <p class="subtitle">Search your sample learners and jump directly to their progress tracker.</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <input class="input search-input" id="mentor-student-search" type="search" placeholder="Search student or track..." />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Track &amp; Level</th>
+                    <th>Attendance</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="mentor-students-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW: Progress Tracker -->
+          <section class="view-panel" data-view="progress" hidden>
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">Thartheel &middot; Tajweed &middot; Hifz</p>
+                <h2>Progress Tracker</h2>
+                <p class="subtitle">Toggle completed milestones and add practice notes for the selected student.</p>
+              </div>
+              <select class="select" id="mentor-progress-student" aria-label="Select student"></select>
+            </div>
+
+            <div class="grid-2">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h3>Milestones</h3>
+                    <p class="panel-sub" id="mentor-progress-summary">0% overall</p>
+                  </div>
+                </div>
+                <div class="milestone-list" id="mentor-milestone-list"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h3>Mentor Notes</h3>
+                    <p class="panel-sub">Share practice reminders for the learner</p>
+                  </div>
+                </div>
+                <form class="form-grid" id="mentor-note-form" style="margin-bottom: 18px;">
+                  <textarea class="textarea" id="mentor-note-input" placeholder="e.g. Revise Surah An-Naba ayat 1–20 before next class." required></textarea>
+                  <button class="btn btn-primary" type="submit">Add feedback note</button>
+                </form>
+                <div class="stack-list" id="mentor-notes-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW: Class Schedule -->
+          <section class="view-panel" data-view="schedule" hidden>
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">Teaching calendar</p>
+                <h2>Class Schedule</h2>
+                <p class="subtitle">Manage upcoming lessons. Live video calling will be added when the backend is ready.</p>
+              </div>
+              <button class="btn btn-primary" type="button" data-open-modal="modal-mentor-session">+ Schedule Class</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Session</th>
+                    <th>Student</th>
+                    <th>When</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="mentor-sessions-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW: Mentor Profile -->
+          <section class="view-panel" data-view="profile" hidden>
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">Educator details</p>
+                <h2>Mentor Profile</h2>
+                <p class="subtitle">Update your preview teaching bio and availability (saved locally).</p>
+              </div>
+            </div>
+
+            <div class="panel" style="max-width: 680px;">
+              <form class="form-grid" id="mentor-profile-form">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="mp-name">Display name</label>
+                    <input class="input" id="mp-name" required />
+                  </div>
+                  <div class="field">
+                    <label for="mp-specialty">Specialty</label>
+                    <input class="input" id="mp-specialty" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="mp-availability">Availability</label>
+                  <input class="input" id="mp-availability" />
+                </div>
+                <div class="field">
+                  <label for="mp-bio">Short teaching bio</label>
+                  <textarea class="textarea" id="mp-bio"></textarea>
+                </div>
+                <div class="dialog-actions">
+                  <button class="btn btn-primary" type="submit">Save profile (demo)</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+
+        <footer class="portal-footer">
+          <span>WAY OF FURQAN &middot; MENTOR PORTAL</span>
+          <span>Sample data only &middot; Access rules must be enforced server-side.</span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modal: Schedule Class -->
+    <dialog class="portal-dialog" id="modal-mentor-session">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <h3>Schedule Class</h3>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Close">&#x2715;</button>
+        </div>
+        <form class="form-grid" id="form-mentor-session">
+          <div class="field">
+            <label for="ms-title">Lesson topic</label>
+            <input class="input" id="ms-title" required placeholder="e.g. Madd Elongation Drill" />
+          </div>
+          <div class="field">
+            <label for="ms-student">Student</label>
+            <select class="select" id="ms-student"></select>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="ms-day">Day / Date</label>
+              <input class="input" id="ms-day" required placeholder="e.g. Tomorrow" />
+            </div>
+            <div class="field">
+              <label for="ms-time">Time</label>
+              <input class="input" id="ms-time" required placeholder="e.g. 6:30 PM IST" />
+            </div>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn" type="button" data-close-dialog>Cancel</button>
+            <button class="btn btn-primary" type="submit">Schedule class</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
   </body>
 </html>
