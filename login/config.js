@@ -3,7 +3,7 @@
 // NEVER place your service_role key or WhatsApp Business token in this file.
 export const APP_CONFIG = {
   supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseAnonKey: "sb_publishable_gYe0_SGY-dxK64pvciz-2Q_O7XyA24q",
   usernameEmailDomain: "auth.wayoffurqan.com",
   roleRoutes: {
     student: "../apps/students/",
