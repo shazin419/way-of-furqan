@@ -223,6 +223,7 @@ Deno.serve(async (req) => {
   const { error: profileError } = await supabase.from("profiles").insert({
     id: userId,
     username,
+    email: providedEmail && providedEmail.includes("@") ? providedEmail : null,
     role: "student",
     full_name: fullName,
     whatsapp_number: whatsappNumber,
