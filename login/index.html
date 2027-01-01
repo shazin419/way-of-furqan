@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#050505" />
+    <title>Log in | Way of Furqan</title>
+    <link rel="stylesheet" href="login.css" />
+    <script type="module" src="login.js"></script>
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <main class="auth-shell">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="brand-lockup">
+          <span class="logo-ring" aria-hidden="true">
+            <img class="logo-img" id="brand-logo" src="../assets/logo.jpeg" alt="" />
+          </span>
+          <h1 id="auth-title" class="brand-title">Way of <em>Furqan</em></h1>
+          <p class="brand-subtitle" id="auth-subtitle">Sign in to continue</p>
+        </div>
+
+        <p class="setup-banner" id="setup-banner" hidden></p>
+        <p class="status-message" id="status-message" role="alert" aria-live="polite" hidden></p>
+
+        <!-- Primary universal sign-in form (single page for all accounts) -->
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="field">
+            <label for="identifier">Username or email</label>
+            <input
+              id="identifier"
+              name="identifier"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="Enter username or email"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter password"
+                required
+              />
+              <button
+                class="toggle-password"
+                type="button"
+                id="toggle-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <button class="submit-btn" type="submit" id="login-submit">
+            <span class="btn-label">Log in</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <div class="auth-divider" aria-hidden="true"><span>OR</span></div>
+
+          <button class="link-btn" type="button" id="open-reset">Forgot password?</button>
+        </form>
+
+        <!-- Inline forgot-password view -->
+        <form class="auth-form" id="reset-form" novalidate hidden>
+          <div class="field">
+            <label for="reset-email">Account email</label>
+            <input
+              id="reset-email"
+              name="reset-email"
+              type="email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <button class="submit-btn" type="submit" id="reset-submit">
+            <span class="btn-label">Send reset link</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <button class="link-btn" type="button" id="back-to-login">Back to log in</button>
+        </form>
+
+        <!-- Forced password change view for first login after WhatsApp onboarding -->
+        <form class="auth-form" id="new-password-form" novalidate hidden>
+          <div class="field">
+            <label for="new-password">New password</label>
+            <input
+              id="new-password"
+              name="new-password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="At least 8 characters"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Confirm new password</label>
+            <input
+              id="confirm-password"
+              name="confirm-password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="Re-enter new password"
+              required
+            />
+          </div>
+
+          <button class="submit-btn" type="submit" id="new-password-submit">
+            <span class="btn-label">Save password &amp; continue</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+
+      <footer class="auth-footer">
+        <p>&copy; <span id="current-year">2026</span> Way of Furqan</p>
+      </footer>
+    </main>
+  </body>
+</html>
