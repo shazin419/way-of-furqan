@@ -7,6 +7,7 @@ create extension if not exists "pgcrypto";
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   username text unique not null,
+  email text unique,
   role text not null default 'student'
     check (role in ('student', 'parent', 'mentor', 'staff', 'admin', 'super_admin')),
   full_name text not null default '',
@@ -101,6 +102,7 @@ create policy "Users read own payments"
   to authenticated
   using (auth.uid() = user_id or public.is_admin());
 
--- Index for fast username lookups
+-- Index for fast username & email lookups
 create index if not exists idx_profiles_username on public.profiles (username);
+create index if not exists idx_profiles_email on public.profiles (email);
 create index if not exists idx_payments_user_id on public.payments (user_id);

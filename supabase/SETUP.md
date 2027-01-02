@@ -39,9 +39,11 @@ export const APP_CONFIG = {
 Create users in **Supabase Dashboard → Authentication → Users**, then insert their profile row in **SQL Editor**:
 
 ```sql
-insert into public.profiles (id, username, role, full_name, status)
-values ('AUTH_USER_UUID', 'admin_furqan', 'super_admin', 'Super Admin', 'active');
+insert into public.profiles (id, username, email, role, full_name, status)
+values ('AUTH_USER_UUID', 'admin_furqan', 'admin@yourdomain.com', 'super_admin', 'Super Admin', 'active');
 ```
+
+Once your first `super_admin` exists, you can add more **Admin / Mentor / Staff** accounts through the `create-staff-user` Edge Function (passing `full_name`, `email`, `username`, `role`, optional `password`, and optional `whatsapp_number`). It automatically sends login details over **WhatsApp Business** and/or **Email** (via Resend).
 
 Valid roles: `student`, `parent`, `mentor`, `staff`, `admin`, `super_admin`.
 
@@ -74,10 +76,13 @@ supabase secrets set \
   WHATSAPP_PHONE_NUMBER_ID="your_phone_number_id" \
   WHATSAPP_TEMPLATE_NAME="furqan_login_credentials" \
   LOGIN_PAGE_URL="https://YOUR_DOMAIN/login/" \
-  USERNAME_EMAIL_DOMAIN="auth.wayoffurqan.com"
+  USERNAME_EMAIL_DOMAIN="auth.wayoffurqan.com" \
+  RESEND_API_KEY="your_resend_api_key_optional" \
+  EMAIL_FROM="Way of Furqan <no-reply@yourdomain.com>"
 
 supabase functions deploy payment-webhook --no-verify-jwt
 supabase functions deploy complete-password-setup
+supabase functions deploy create-staff-user
 ```
 
 ## 6. Connect Your Payment Webhook (Razorpay)
