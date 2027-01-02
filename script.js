@@ -8,9 +8,6 @@ const scrollProgress = document.querySelector("#scroll-progress");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".primary-navigation");
 const currentYear = document.querySelector("#current-year");
-const subscribeDialog = document.querySelector("#subscribe-dialog");
-const closeSubscribe = subscribeDialog.querySelector("[data-close-subscribe]");
-const planStatus = subscribeDialog.querySelector("#plan-status");
 
 /* =========================================================
    1. Navigation & Mobile Menu
@@ -45,73 +42,12 @@ document.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && navigation.classList.contains("is-open")) {
     closeMobileMenu();
-    if (!subscribeDialog.open) {
-      menuToggle.focus();
-    }
+    menuToggle.focus();
   }
 });
 
 /* =========================================================
-   2. Subscribe Dialog (with reduced-motion & fallback close)
-   ========================================================= */
-let closeFallbackTimer;
-
-const finishClosingDialog = () => {
-  clearTimeout(closeFallbackTimer);
-  subscribeDialog.classList.remove("is-closing");
-  if (subscribeDialog.open) {
-    subscribeDialog.close();
-  }
-};
-
-document.querySelectorAll("[data-open-subscribe]").forEach((button) => {
-  button.addEventListener("click", () => {
-    clearTimeout(closeFallbackTimer);
-    subscribeDialog.classList.remove("is-closing");
-    planStatus.textContent = "";
-    subscribeDialog.showModal();
-  });
-});
-
-const closeSubscriptionDialog = () => {
-  if (!subscribeDialog.open || subscribeDialog.classList.contains("is-closing")) {
-    return;
-  }
-  if (isReducedMotion()) {
-    finishClosingDialog();
-    return;
-  }
-  subscribeDialog.classList.add("is-closing");
-  closeFallbackTimer = setTimeout(finishClosingDialog, 320);
-};
-
-subscribeDialog.addEventListener("animationend", (event) => {
-  if (event.target === subscribeDialog && event.animationName === "dialog-exit") {
-    finishClosingDialog();
-  }
-});
-
-subscribeDialog.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  closeSubscriptionDialog();
-});
-
-closeSubscribe.addEventListener("click", closeSubscriptionDialog);
-
-subscribeDialog.querySelectorAll("[data-plan-choice]").forEach((button) => {
-  button.addEventListener("click", () => {
-    planStatus.textContent = `${button.dataset.planChoice} selected for preview. This preview does not process payments or activate plan benefits.`;
-  });
-});
-
-subscribeDialog.addEventListener("click", (event) => {
-  if (event.target === subscribeDialog) {
-    closeSubscriptionDialog();
-  }
-});
-
-/* =========================================================
-   3. Convert JPEG Logo into Crisp Transparent 3D Extrusion
+   2. Convert JPEG Logo into Crisp Transparent 3D Extrusion
       (gracefully falls back to CSS filter on file:// origin)
    ========================================================= */
 const logoExtrude = document.querySelector("#logo-extrude");
@@ -271,7 +207,7 @@ const hydrate3DLogo = () => {
 hydrate3DLogo();
 
 /* =========================================================
-   4. Interactive 3D Logo Stage + Scroll-Driven Parallax
+   3. Interactive 3D Logo Stage + Scroll-Driven Parallax
    ========================================================= */
 const logoStage = document.querySelector("#logo-stage");
 const logoRig = document.querySelector("#logo-rig");
@@ -430,7 +366,7 @@ const animateScene = (now) => {
 requestAnimationFrame(animateScene);
 
 /* =========================================================
-   5. Scroll Reveal Observer
+   4. Scroll Reveal Observer
    ========================================================= */
 const revealEls = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !isReducedMotion()) {
@@ -451,7 +387,7 @@ if ("IntersectionObserver" in window && !isReducedMotion()) {
 }
 
 /* =========================================================
-   6. 3D Pointer Tilt & Spotlight Cards (desktop fine pointer)
+   5. 3D Pointer Tilt & Spotlight Cards (desktop fine pointer)
    ========================================================= */
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   document.querySelectorAll(".spotlight-card").forEach((card) => {
@@ -479,7 +415,7 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
 }
 
 /* =========================================================
-   7. Subtle Ambient Celestial Dust Canvas
+   6. Subtle Ambient Celestial Dust Canvas
    ========================================================= */
 const ambientCanvas = document.querySelector("#ambient-canvas");
 if (ambientCanvas && !isReducedMotion()) {

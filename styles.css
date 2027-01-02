@@ -249,7 +249,7 @@ h1 em, h2 em { font-weight: 400; }
   backdrop-filter: blur(8px);
 }
 .button-ghost:hover { border-color: rgb(255 255 255 / 48%); background: rgb(255 255 255 / 8%); transform: translateY(-2px); }
-.button:active, .plan-select:active { transform: scale(0.98); }
+.button:active { transform: scale(0.98); }
 
 /* 3D Logo Showcase Stage */
 .hero-visual {
@@ -687,110 +687,15 @@ h2 { margin-bottom: 0; font-size: clamp(38px, 4.4vw, 52px); line-height: 1.06; }
 .showcase-price small { color: var(--muted); font-family: var(--sans); font-size: 12px; }
 .subscribe-button { min-width: 176px; }
 
-/* Dialog */
-.subscribe-dialog {
-  width: min(540px, calc(100% - 32px));
-  max-width: none;
-  max-height: min(90dvh, 760px);
-  overflow: auto;
-  padding: 0;
-  border: 1px solid rgb(255 255 255 / 26%);
-  color: var(--ink);
-  background: linear-gradient(145deg, #17171b, #08080a 72%);
-  box-shadow: 0 34px 110px rgb(0 0 0 / 82%), 0 0 65px rgb(255 255 255 / 9%);
-}
-.subscribe-dialog[open] { animation: dialog-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-.subscribe-dialog.is-closing { animation: dialog-exit 260ms cubic-bezier(0.4, 0, 1, 1) both; }
-.subscribe-dialog::backdrop { background: rgb(0 0 0 / 80%); backdrop-filter: blur(8px); animation: backdrop-enter 440ms ease both; }
-.subscribe-dialog.is-closing::backdrop { animation: backdrop-exit 240ms ease both; }
-.dialog-content { position: relative; padding: 42px; }
-.dialog-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  display: grid;
-  width: 40px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid #555;
-  color: var(--ink);
-  background: transparent;
-  cursor: pointer;
-  font-size: 20px;
-  line-height: 1;
-  transition: background 160ms ease, border-color 160ms ease, transform 200ms ease;
-}
-.dialog-close:hover { border-color: #bbb; background: rgb(255 255 255 / 8%); transform: rotate(90deg); }
-.dialog-content > .eyebrow { margin-bottom: 10px; }
-.dialog-content h2 { margin: 0 48px 12px 0; font-size: 38px; }
-.dialog-intro { max-width: 430px; margin-bottom: 26px; color: #b8b8c0; font-size: 13px; }
-.plan-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; }
-.plan-grid::after {
-  position: absolute;
-  z-index: -1;
-  inset: -12px;
-  background: radial-gradient(ellipse, rgb(255 255 255 / 13%), transparent 68%);
-  content: "";
-  opacity: 0.45;
-  pointer-events: none;
-  animation: plan-glow 4.5s ease-in-out infinite alternate;
-}
-.plan-card {
-  position: relative;
-  display: flex;
-  min-height: 100%;
-  flex-direction: column;
-  align-items: flex-start;
-  overflow: hidden;
-  padding: 28px;
-  border: 1px solid #626268;
-  background: linear-gradient(145deg, #1f1f24, #101013);
-}
-.plan-card-featured {
-  border-color: rgb(255 255 255 / 45%);
-  box-shadow: inset 0 0 28px rgb(255 255 255 / 5%), 0 15px 40px rgb(0 0 0 / 38%);
-}
-.plan-cadence { margin-bottom: 24px; color: #aaaab2; font-size: 9px; font-weight: 700; letter-spacing: 1.6px; }
-.plan-card h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 24px; font-weight: 400; }
-.plan-price { margin-bottom: 19px; color: #f2f2f5; font-family: var(--serif); font-size: 40px; line-height: 1.1; }
-.plan-price .price-currency { margin-right: 2px; font-family: var(--sans); font-size: 24px; }
-.plan-price .price-period { color: #aaaab2; font-family: var(--sans); font-size: 11px; }
-.plan-billing { margin: -8px 0 20px; color: #b8b8c0; font-size: 11px; }
-.plan-features { display: grid; width: 100%; gap: 12px; margin: 0 0 26px; padding: 0; color: #d4d4dc; font-size: 12px; list-style: none; }
-.plan-features li { position: relative; padding-left: 25px; }
-.plan-features li::before { position: absolute; top: 0; left: 0; color: #f4f4f6; content: "✓"; text-shadow: 0 0 10px rgb(255 255 255 / 35%); }
-.plan-select {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 48px;
-  margin-top: auto;
-  overflow: hidden;
-  border: 1px solid #f4f4f6;
-  color: #08080a;
-  background: #f4f4f6;
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-}
-.plan-select::before { position: absolute; inset: 0 auto 0 -70%; width: 48%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 80%), transparent); content: ""; transform: skewX(-20deg); }
-.plan-select:hover { transform: translateY(-2px); color: #08080a; background: #fff; box-shadow: 0 8px 30px rgb(255 255 255 / 17%); }
-.plan-select:hover::before { animation: button-shimmer 700ms ease-out; }
-.plan-status { min-height: 20px; margin: 16px 0 0; color: #c8c8d0; font-size: 11px; }
-.best-value { position: absolute; top: 16px; right: 16px; padding: 5px 9px; border: 1px solid rgb(255 255 255 / 38%); border-radius: 999px; color: #fff; background: rgb(255 255 255 / 6%); box-shadow: 0 0 18px rgb(255 255 255 / 8%); font-size: 8px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; }
-
 /* Contact & Footer */
 .contact-section {
   border-block: 1px solid var(--line);
   background: linear-gradient(110deg, #131316, #0d0d10 60%, #151519);
 }
 .contact-inner { display: grid; min-height: 310px; grid-template-columns: 1fr 0.62fr; align-items: center; gap: 60px; padding-block: 74px; }
-.contact-copy { max-width: 400px; justify-self: end; }
-.contact-copy p { margin-bottom: 14px; color: #d4d4dc; font-size: 14px; line-height: 1.85; }
+.contact-copy { display: flex; max-width: 400px; flex-direction: column; align-items: flex-start; gap: 14px; justify-self: end; }
+.contact-copy p { margin-bottom: 0; color: #d4d4dc; font-size: 14px; line-height: 1.85; }
+.contact-cta { min-height: 46px; }
 .contact-note { color: var(--muted); font-size: 11px; }
 
 .site-footer { color: var(--ink); background: #070709; }
@@ -863,11 +768,6 @@ h2 { margin-bottom: 0; font-size: clamp(38px, 4.4vw, 52px); line-height: 1.06; }
   0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
 }
-@keyframes dialog-enter { from { opacity: 0; transform: translateY(20px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes dialog-exit { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(14px) scale(0.94); } }
-@keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
-@keyframes backdrop-exit { from { opacity: 1; } to { opacity: 0; } }
-@keyframes plan-glow { from { opacity: 0.25; } to { opacity: 0.72; } }
 @keyframes button-shimmer { from { left: -75%; } to { left: 135%; } }
 
 /* Responsive */
@@ -950,10 +850,6 @@ h2 { margin-bottom: 0; font-size: clamp(38px, 4.4vw, 52px); line-height: 1.06; }
 
   .subscribe-showcase { padding: 26px 22px; }
   .showcase-price { font-size: 40px; }
-  .subscribe-dialog { width: calc(100% - 24px); max-height: 92dvh; }
-  .dialog-content { padding: 34px 20px 22px; }
-  .dialog-content h2 { font-size: 32px; }
-  .plan-card { padding: 22px; }
 
   .contact-inner { min-height: 0; grid-template-columns: 1fr; gap: 22px; padding-block: 58px; }
   .contact-copy { justify-self: start; }
