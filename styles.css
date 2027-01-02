@@ -761,6 +761,9 @@ h2 { margin-bottom: 0; font-size: clamp(38px, 4.4vw, 52px); line-height: 1.06; }
 .plan-features li::before { position: absolute; top: 0; left: 0; color: #f4f4f6; content: "✓"; text-shadow: 0 0 10px rgb(255 255 255 / 35%); }
 .plan-select {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 48px;
   margin-top: auto;
